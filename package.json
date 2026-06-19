@@ -1,0 +1,24 @@
+{
+  "name": "pak-brent-trivia",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A live, multiplayer trivia game about Pak Brent.",
+  "scripts": {
+    "dev": "vite",
+    "dev:full": "npx vercel dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@upstash/redis": "^1.35.3",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "vite": "^7.1.7"
+  },
+  "overrides": {
+    "esbuild": "^0.28.1"
+  }
+}

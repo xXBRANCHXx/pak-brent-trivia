@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#174d3a" />
+    <meta name="description" content="Join friends and family for a live Pak Brent trivia challenge." />
+    <title>Pak Brent Trivia — Live Family Challenge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fredoka:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="site-header">
+        <button class="brand" id="home-button" type="button" aria-label="Return home">
+          <span class="brand-mark" aria-hidden="true">PB</span>
+          <span><strong>PAK BRENT</strong><small>LIVE TRIVIA</small></span>
+        </button>
+        <div class="connection-pill" id="connection-pill" hidden>
+          <span></span><b id="connection-label">Live</b>
+        </div>
+      </header>
+
+      <main id="app" tabindex="-1">
+        <section class="screen home-screen" id="home-screen" aria-labelledby="home-title">
+          <div class="home-copy">
+            <div class="eyebrow"><span>★</span> The family-favorite challenge</div>
+            <h1 id="home-title">WHO KNOWS <span>PAK BRENT</span> BEST?</h1>
+            <p>Bring everyone in on their phones, race the clock, and settle it live on the leaderboard.</p>
+            <div class="feature-row" aria-label="Game features">
+              <span><b>18</b> questions</span><i></i>
+              <span><b>Live</b> rankings</span><i></i>
+              <span><b>Fast</b> answers win</span>
+            </div>
+          </div>
+
+          <div class="action-grid">
+            <article class="action-card host-card">
+              <span class="card-number">01</span>
+              <div class="action-icon" aria-hidden="true">⚡</div>
+              <h2>Host a game</h2>
+              <p>Create a room, share the link, and run the challenge for everyone.</p>
+              <button class="button button-primary" id="open-host-button" type="button">Create a room <span>→</span></button>
+            </article>
+            <article class="action-card join-card">
+              <span class="card-number">02</span>
+              <div class="action-icon" aria-hidden="true">✦</div>
+              <h2>Join the competition</h2>
+              <p>Enter the room code from your host and build your player profile.</p>
+              <form id="quick-join-form" class="code-form">
+                <label class="sr-only" for="quick-room-code">Six-character room code</label>
+                <input id="quick-room-code" inputmode="text" maxlength="6" autocomplete="off" placeholder="ROOM CODE" required />
+                <button class="button button-dark" type="submit">Join <span>→</span></button>
+              </form>
+            </article>
+          </div>
+
+          <div class="hero-stamp" aria-hidden="true">
+            <span>THE MAN · THE MYTH ·</span><strong>PB</strong><small>EST. 1974</small>
+          </div>
+        </section>
+
+        <section class="screen setup-screen" id="host-setup-screen" aria-labelledby="host-setup-title" hidden>
+          <button class="back-button" data-back-home type="button">← Back</button>
+          <div class="setup-layout">
+            <div>
+              <div class="eyebrow"><span>★</span> Host controls</div>
+              <h1 id="host-setup-title">SET UP THE <span>CHALLENGE</span></h1>
+              <p class="section-lede">Choose the pace. You’ll get a link and QR code for every phone.</p>
+            </div>
+            <form class="form-card" id="host-form">
+              <label for="host-name">Host name</label>
+              <input id="host-name" maxlength="24" placeholder="e.g. The Smith Family" value="Trivia Host" required />
+              <fieldset>
+                <legend>Seconds per question</legend>
+                <div class="timer-options">
+                  <label><input type="radio" name="timer" value="10" /><span><b>10</b> Fast</span></label>
+                  <label><input type="radio" name="timer" value="15" checked /><span><b>15</b> Classic</span></label>
+                  <label><input type="radio" name="timer" value="20" /><span><b>20</b> Relaxed</span></label>
+                  <label><input type="radio" name="timer" value="30" /><span><b>30</b> Easy</span></label>
+                </div>
+              </fieldset>
+              <p class="form-note"><span>ⓘ</span> The game advances automatically so every phone stays in sync.</p>
+              <button class="button button-primary button-wide" type="submit">Create live room <span>→</span></button>
+              <p class="form-error" id="host-error" role="alert"></p>
+            </form>
+          </div>
+        </section>
+
+        <section class="screen setup-screen" id="join-screen" aria-labelledby="join-title" hidden>
+          <button class="back-button" data-back-home type="button">← Back</button>
+          <div class="setup-layout join-layout">
+            <div>
+              <div class="eyebrow"><span>★</span> Player profile</div>
+              <h1 id="join-title">JOIN THE <span>ROOM</span></h1>
+              <p class="section-lede">Pick a name and lucky icon. This is how you’ll appear on the live leaderboard.</p>
+            </div>
+            <form class="form-card" id="join-form">
+              <label for="join-code">Room code</label>
+              <input class="code-input" id="join-code" maxlength="6" autocomplete="off" placeholder="ABC123" required />
+              <label for="player-name">Player name</label>
+              <input id="player-name" maxlength="24" autocomplete="nickname" placeholder="Your name or nickname" required />
+              <fieldset>
+                <legend>Choose your icon</legend>
+                <div class="avatar-options" id="avatar-options"></div>
+              </fieldset>
+              <button class="button button-primary button-wide" type="submit">Enter the lobby <span>→</span></button>
+              <p class="form-error" id="join-error" role="alert"></p>
+            </form>
+          </div>
+        </section>
+
+        <section class="screen lobby-screen" id="lobby-screen" aria-labelledby="lobby-title" hidden>
+          <div class="lobby-heading">
+            <div>
+              <div class="eyebrow"><span class="live-dot"></span> Room is open</div>
+              <h1 id="lobby-title">THE CREW IS <span>ASSEMBLING</span></h1>
+              <p id="lobby-subtitle">Share this link with everyone who wants to play.</p>
+            </div>
+            <div class="room-code-block">
+              <span>Room code</span>
+              <strong id="lobby-code">ABC123</strong>
+            </div>
+          </div>
+
+          <div class="lobby-grid">
+            <aside class="join-panel" id="host-share-panel">
+              <div class="qr-frame"><canvas id="qr-canvas" aria-label="QR code for the room link"></canvas></div>
+              <h2>Scan to join</h2>
+              <p>Point any phone camera here, or send the invite link.</p>
+              <button class="button button-dark button-wide" id="copy-link-button" type="button">Copy invite link <span>⧉</span></button>
+              <div class="game-setting"><span>⏱ Time per question</span><b id="lobby-timer">15 sec</b></div>
+            </aside>
+
+            <section class="players-panel" aria-labelledby="players-title">
+              <div class="panel-heading">
+                <h2 id="players-title">Players <span id="player-count">0</span></h2>
+                <span id="lobby-status">Waiting for players…</span>
+              </div>
+              <div class="player-grid" id="player-grid"></div>
+              <div class="host-start" id="host-start-area">
+                <button class="button button-primary" id="start-game-button" type="button" disabled>Start the game <span>→</span></button>
+                <small id="start-hint">At least one player needs to join.</small>
+              </div>
+              <div class="player-waiting" id="player-waiting-area" hidden>
+                <div class="waiting-pulse"><i></i><i></i><i></i></div>
+                <strong>You’re in!</strong>
+                <span>Waiting for the host to start the game.</span>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="screen countdown-screen" id="countdown-screen" aria-labelledby="countdown-title" hidden>
+          <div class="countdown-content">
+            <div class="eyebrow"><span>★</span> Get ready</div>
+            <h1 id="countdown-title">GAME STARTS IN</h1>
+            <div class="countdown-number" id="countdown-number">3</div>
+            <p>Fast correct answers earn more points.</p>
+          </div>
+        </section>
+
+        <section class="screen game-screen" id="game-screen" aria-labelledby="question-text" hidden>
+          <div class="game-topbar">
+            <div><span>Room</span><strong id="game-room-code">ABC123</strong></div>
+            <div class="question-progress">
+              <span id="question-counter">Question 1 of 18</span>
+              <div class="progress-track"><div id="progress-fill"></div></div>
+            </div>
+            <div class="live-rank" id="live-rank"><span>Your rank</span><strong id="rank-value">#1</strong></div>
+          </div>
+
+          <div class="game-layout">
+            <article class="question-card">
+              <div class="question-meta">
+                <span class="category-pill" id="question-category">Favorites</span>
+                <div class="timer-ring" id="timer-ring"><strong id="timer-value">15</strong></div>
+              </div>
+              <h1 id="question-text">What is Pak Brent's favorite color?</h1>
+              <div class="answers" id="answer-list"></div>
+              <div class="answer-lock" id="answer-lock" hidden>
+                <span>✓</span><div><strong>Answer locked!</strong><small>Watch the clock—results are coming up.</small></div>
+              </div>
+              <div class="host-watch" id="host-watch" hidden>
+                <div class="waiting-pulse"><i></i><i></i><i></i></div>
+                <strong>Players are answering now</strong>
+              </div>
+            </article>
+
+            <aside class="leaderboard-card">
+              <div class="panel-heading"><h2>Live standings</h2><span>Updates live</span></div>
+              <div class="leaderboard-list" id="live-leaderboard"></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="screen reveal-screen" id="reveal-screen" aria-labelledby="reveal-title" hidden>
+          <div class="reveal-layout">
+            <article class="reveal-card">
+              <div class="reveal-status" id="reveal-status"><span>✓</span><b id="reveal-title">Correct!</b></div>
+              <p>The right answer is</p>
+              <h1 id="correct-answer">Green</h1>
+              <div class="points-earned" id="points-earned">Leaderboard updated</div>
+              <div class="next-question-line"><span>Next question in</span><strong id="next-countdown">5</strong></div>
+            </article>
+            <aside class="leaderboard-card reveal-board">
+              <div class="panel-heading"><h2>Standings</h2><span id="reveal-progress">After question 1</span></div>
+              <div class="leaderboard-list" id="reveal-leaderboard"></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="screen results-screen" id="results-screen" aria-labelledby="results-title" hidden>
+          <div class="results-heading">
+            <div class="eyebrow"><span>★</span> Final results</div>
+            <h1 id="results-title">THE PAK BRENT <span>CHAMPION</span></h1>
+            <p>That was close. Here’s how the family finished.</p>
+          </div>
+          <div class="podium" id="podium"></div>
+          <div class="final-grid">
+            <section class="leaderboard-card final-board">
+              <div class="panel-heading"><h2>Final leaderboard</h2><span>18 questions</span></div>
+              <div class="leaderboard-list" id="final-leaderboard"></div>
+            </section>
+            <aside class="personal-card" id="personal-card">
+              <span class="summary-label">Your performance</span>
+              <h2 id="personal-rank">#2</h2>
+              <p id="personal-message">A strong showing!</p>
+              <div class="personal-stats"><div><b id="personal-score">0</b><span>Points</span></div><div><b id="personal-streak">0</b><span>Best streak</span></div></div>
+              <button class="button button-dark button-wide" id="review-button" type="button">Review answers <span>⌄</span></button>
+            </aside>
+          </div>
+          <div class="results-actions" id="host-results-actions">
+            <button class="button button-primary" id="rematch-button" type="button">Play a rematch <span>↻</span></button>
+            <button class="button button-light" data-back-home type="button">New room</button>
+          </div>
+          <div class="review-section" id="review-section" hidden>
+            <div class="panel-heading"><h2>The answer sheet</h2><span>Pak Brent facts</span></div>
+            <div class="review-grid" id="review-grid"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer><span>18 facts. One champion.</span><b>Made for Pak Brent’s crew ♥</b></footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

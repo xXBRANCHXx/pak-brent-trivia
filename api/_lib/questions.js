@@ -1,0 +1,20 @@
+export const QUESTIONS = [
+  { id: "middle-name", category: "The Basics", question: "What is Pak Brent's middle name?", answer: "Lucien", options: ["Lucien", "James", "Michael", "Andrew"] },
+  { id: "candy", category: "Snack Attack", question: "Which candy is Pak Brent reaching for first?", answer: "Sour Skittles", options: ["Sour Skittles", "Peanut M&M's", "Twizzlers", "Reese's Cups"] },
+  { id: "shoe-size", category: "The Basics", question: "What is Pak Brent's shoe size?", answer: "8.5 US / 43 EU", options: ["8.5 US / 43 EU", "9 US / 42 EU", "10 US / 44 EU", "11 US / 45 EU"] },
+  { id: "first-job", category: "Back in the Day", question: "Where did Pak Brent have his first job?", answer: "A movie theatre", options: ["A movie theatre", "A pizza shop", "A grocery store", "A plant nursery"] },
+  { id: "birth-city", category: "Origins", question: "In which city was Pak Brent born?", answer: "Crowley", options: ["Crowley", "Lafayette", "Baton Rouge", "Lake Charles"] },
+  { id: "scripture", category: "Faith", question: "Which Bible passage is Pak Brent's favorite scripture?", answer: "Titus 2:11–12", options: ["Titus 2:11–12", "John 3:16", "Psalm 23:1–2", "Proverbs 3:5–6"] },
+  { id: "song", category: "On Repeat", question: "What is Pak Brent's favorite song?", answer: "We Are Soldiers", options: ["We Are Soldiers", "Amazing Grace", "Eye of the Tiger", "Sweet Home Alabama"] },
+  { id: "pet-peeve", category: "Pet Peeves", question: "What gets on Pak Brent's nerves the most?", answer: "Bad drivers", options: ["Bad drivers", "Slow Wi-Fi", "Cold pizza", "People being late"] },
+  { id: "drink", category: "Drink of Choice", question: "What is Pak Brent's favorite kind of drink?", answer: "Any energy drink", options: ["Any energy drink", "Iced tea", "Root beer", "Black coffee"] },
+  { id: "color", category: "Favorites", question: "Which color is Pak Brent's clear favorite?", answer: "Green", options: ["Green", "Blue", "Orange", "Red"] },
+  { id: "dessert", category: "Something Sweet", question: "What is Pak Brent's favorite dessert?", answer: "Blond brownies", options: ["Blond brownies", "Cheesecake", "Apple pie", "Chocolate ice cream"] },
+  { id: "eyes", category: "The Basics", question: "What color are Pak Brent's eyes?", answer: "Brown / hazel", options: ["Brown / hazel", "Blue", "Green", "Dark brown"] },
+  { id: "birth-year", category: "Back in the Day", question: "What year was Pak Brent born?", answer: "1974", options: ["1974", "1971", "1977", "1980"] },
+  { id: "food", category: "At the Table", question: "Which food could Pak Brent happily call his favorite?", answer: "Pizza", options: ["Pizza", "Tacos", "Burgers", "Fried chicken"] },
+  { id: "movie", category: "Movie Night", question: "What is Pak Brent's favorite movie?", answer: "The Goonies", options: ["The Goonies", "Top Gun", "Back to the Future", "Rocky"] },
+  { id: "hobby", category: "Free Time", question: "What is Pak Brent's favorite hobby?", answer: "Growing fruit trees", options: ["Growing fruit trees", "Fishing", "Woodworking", "Restoring cars"] },
+  { id: "sabbath", category: "Family Time", question: "What does Pak Brent's ideal Sabbath day look like?", answer: "Spending time with family", options: ["Spending time with family", "Watching movies all day", "Working in the garden", "Taking a long road trip"] },
+  { id: "favorite-day", category: "Date Night", question: "What day of the week is Pak Brent's favorite?", answer: "Whatever day date night falls on", options: ["Whatever day date night falls on", "Friday", "Sunday", "Saturday"] }
+];
